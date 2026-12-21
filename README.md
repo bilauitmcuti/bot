@@ -24,6 +24,18 @@ https://mcp.bilauitmcuti.com/mcp
 
 Grok Bot calls this MCP endpoint on every relevant question to fetch live, up-to-date academic calendar data instead of relying on the model's own (potentially outdated) knowledge. The MCP server is backed by the same data powering [bilauitmcuti.com](https://bilauitmcuti.com).
 
+### Sign-in required
+
+The MCP server now requires **Google sign-in** before any tool runs. The first call returns `401`, then your client opens a browser for Google sign-in and OAuth consent on `mcp.bilauitmcuti.com`. After that it sends a Bearer token on each request.
+
+- **Any Google account works.** You don't need a UiTM email.
+- Tools are **read-only**. Nothing on the calendar can be changed through MCP.
+- When Grok Bot asks you to connect the server, finish the Google sign-in and consent steps, then ask your question again.
+- Rate limits are per Google account: `@student.uitm.edu.my` gets 120 requests / 60 seconds, any other Google account gets 10 requests / 10 seconds.
+- Do not use `mcp-remote`, and do not put API keys or bearer tokens in any config.
+
+Setup steps for other clients (Claude, Cursor, VS Code, Codex, OpenCode), the privacy policy and troubleshooting are in the [MCP server docs](https://docs.bilauitmcuti.com/mcp-server.md).
+
 ## What is Grok Bot?
 
 Grok Bot is xAI's platform for AI "teammates" — persistent, named agents you give real work to, not just a chat window you type into.
